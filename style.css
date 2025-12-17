@@ -1,0 +1,194 @@
+/* ======================
+   RESET & BASE
+====================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f6f8fb;
+  color: #111;
+  padding: 80px 20px;
+}
+
+/* ======================
+   SECTION
+====================== */
+.carousel-section {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ======================
+   HEADER
+====================== */
+.header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.header h1 {
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.header p {
+  font-size: 18px;
+  color: #666;
+}
+
+/* ======================
+   VIEWPORT
+====================== */
+.carousel-viewport {
+  max-width: 760px;
+  margin: 0 auto;
+  overflow: hidden;
+  padding-bottom: 40px; /* ruang buat shadow */
+}
+
+/* ======================
+   TRACK (ANIMATION)
+====================== */
+.carousel-track {
+  display: flex;
+  gap: 40px;
+  animation: slide 15s infinite ease-in-out;
+}
+
+/* Pause animation on hover */
+.carousel-viewport:hover .carousel-track {
+  animation-play-state: paused;
+}
+
+/* ======================
+   SLIDE
+====================== */
+.slide {
+  min-width: 100%;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.12),
+    0 10px 20px rgba(0, 0, 0, 0.05);
+  position: relative;
+}
+
+/* ======================
+   QUOTE
+====================== */
+.quote {
+  font-size: 20px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.quote::before {
+  content: "“";
+  position: absolute;
+  top: -30px;
+  left: -10px;
+  font-size: 80px;
+  color: rgba(0, 0, 0, 0.06);
+  font-family: serif;
+  pointer-events: none;
+}
+
+/* ======================
+   USER INFO
+====================== */
+.user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user strong {
+  display: block;
+  font-size: 16px;
+}
+
+.user span {
+  font-size: 14px;
+  color: #777;
+}
+
+/* ======================
+   DOT INDICATORS
+====================== */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ccc;
+  animation: dot 15s infinite;
+}
+
+/* Sync dots with slides */
+.dots span:nth-child(1) { animation-delay: 0s; }
+.dots span:nth-child(2) { animation-delay: 5s; }
+.dots span:nth-child(3) { animation-delay: 10s; }
+
+/* ======================
+   KEYFRAMES
+====================== */
+@keyframes slide {
+  0%, 25% {
+    transform: translateX(0%);
+  }
+  33%, 58% {
+    transform: translateX(-100%);
+  }
+  66%, 91% {
+    transform: translateX(-200%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes dot {
+  0%, 100% {
+    background: #ccc;
+  }
+  10%, 30% {
+    background: #111;
+  }
+}
+
+/* ======================
+   RESPONSIVE
+====================== */
+@media (max-width: 600px) {
+  .header h1 {
+    font-size: 32px;
+  }
+
+  .slide {
+    padding: 28px;
+  }
+
+  .quote {
+    font-size: 18px;
+  }
+}
